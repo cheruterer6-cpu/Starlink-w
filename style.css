@@ -1,0 +1,260 @@
+/* ==============================
+   RESET & BASE
+============================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f0f2f8;
+  min-height: 100vh;
+  color: #111;
+}
+
+/* ==============================
+   HERO / HEADER
+============================== */
+.hero {
+  background: linear-gradient(160deg, #e8ecf8 0%, #f0f2f8 100%);
+  padding: 40px 20px 20px;
+  text-align: center;
+}
+
+.hero-logo {
+  font-size: 2.6rem;
+  margin-bottom: 6px;
+}
+
+.hero h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #1a1a2e;
+  letter-spacing: -0.5px;
+}
+
+.hero h1 span {
+  color: #e05c7a;
+}
+
+.hero-tagline {
+  display: inline-block;
+  background: #e05c7a;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 10px 28px;
+  border-radius: 50px;
+  margin-top: 14px;
+  letter-spacing: 0.3px;
+}
+
+.divider {
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, #e05c7a, #1b2a5e);
+  border-radius: 4px;
+  margin: 18px auto 0;
+  opacity: 0.4;
+}
+
+/* ==============================
+   PACKAGES GRID
+============================== */
+.packages {
+  max-width: 520px;
+  margin: 24px auto 60px;
+  padding: 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ==============================
+   CARDS
+============================== */
+.card {
+  border-radius: 18px;
+  padding: 20px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.08);
+  opacity: 0;
+  transition: opacity 0.15s;
+  border-radius: inherit;
+}
+
+.card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,0.18); }
+.card:hover::after { opacity: 1; }
+.card:active { transform: scale(0.97); }
+
+.card.pink  { background: #e05c7a; }
+.card.navy  { background: #1b2a5e; }
+
+.card-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.2px;
+  margin-bottom: 4px;
+}
+
+.card-sub {
+  font-size: 1rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.88);
+}
+
+/* ==============================
+   MODAL OVERLAY
+============================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10,10,30,0.65);
+  display: flex;
+  align-items: flex-end;        /* slide up from bottom on mobile */
+  justify-content: center;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ==============================
+   MODAL BOX
+============================== */
+.modal {
+  background: #fff;
+  width: 100%;
+  max-width: 480px;
+  border-radius: 26px 26px 0 0;
+  padding: 30px 24px 40px;
+  text-align: center;
+  position: relative;
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.34,1.3,0.64,1);
+}
+
+.modal-overlay.active .modal {
+  transform: translateY(0);
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  background: #f0f2f8;
+  border: none;
+  border-radius: 50%;
+  width: 34px; height: 34px;
+  font-size: 1.3rem;
+  cursor: pointer;
+  color: #555;
+  line-height: 34px;
+}
+
+.modal-logo { font-size: 2rem; margin-bottom: 8px; }
+
+.modal-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #1a1a2e;
+}
+
+.modal-title span { color: #e05c7a; }
+
+.modal-detail {
+  font-size: 0.9rem;
+  color: #666;
+  margin: 6px 0 22px;
+}
+
+/* ==============================
+   INPUT FIELD
+============================== */
+.field-label {
+  display: block;
+  text-align: left;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #444;
+  margin-bottom: 6px;
+}
+
+.field-input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid #e0e4f0;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-family: 'Poppins', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+  margin-bottom: 18px;
+}
+
+.field-input:focus { border-color: #e05c7a; }
+
+/* ==============================
+   PAY BUTTON
+============================== */
+.pay-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #e05c7a, #c0405c);
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  padding: 16px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+  letter-spacing: 0.2px;
+}
+
+.pay-btn:hover  { opacity: 0.92; }
+.pay-btn:active { transform: scale(0.97); }
+.pay-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* ==============================
+   STATUS MESSAGE
+============================== */
+.modal-note {
+  margin-top: 14px;
+  font-size: 0.88rem;
+  color: #555;
+  min-height: 20px;
+  transition: color 0.2s;
+}
+
+.modal-note.success { color: #1b8c4a; font-weight: 600; }
+.modal-note.error   { color: #c0405c; font-weight: 600; }
+.modal-note.loading { color: #1b2a5e; }
+
+/* ==============================
+   RESPONSIVE — larger screens
+============================== */
+@media (min-width: 520px) {
+  .modal {
+    border-radius: 26px;
+    margin: 0 16px 40px;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .modal-overlay { align-items: center; }
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Starlink Ltd – High-Speed Internet Packages</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ===== HERO ===== -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-logo">🛰️</div>
+      <h1>Starlink <span>Ltd</span></h1>
+      <p class="hero-tagline">High-Speed Internet Packages</p>
+      <div class="divider"></div>
+    </div>
+  </header>
+
+  <!-- ===== PACKAGES ===== -->
+  <main class="packages">
+
+    <div class="card pink" data-plan="24 Hours" data-gb="7" data-price="79">
+      <div class="card-title">24 Hours</div>
+      <div class="card-sub">7 GB &nbsp;·&nbsp; Ksh 79</div>
+    </div>
+
+    <div class="card navy" data-plan="7 Days" data-gb="12" data-price="89">
+      <div class="card-title">7 Days</div>
+      <div class="card-sub">12 GB &nbsp;·&nbsp; Ksh 89</div>
+    </div>
+
+    <div class="card pink" data-plan="14 Days" data-gb="22" data-price="110">
+      <div class="card-title">14 Days</div>
+      <div class="card-sub">22 GB &nbsp;·&nbsp; Ksh 110</div>
+    </div>
+
+    <div class="card navy" data-plan="21 Days" data-gb="35" data-price="130">
+      <div class="card-title">21 Days</div>
+      <div class="card-sub">35 GB &nbsp;·&nbsp; Ksh 130</div>
+    </div>
+
+    <div class="card pink" data-plan="30 Days" data-gb="50" data-price="159">
+      <div class="card-title">30 Days</div>
+      <div class="card-sub">50 GB &nbsp;·&nbsp; Ksh 159</div>
+    </div>
+
+    <div class="card navy" data-plan="2 Months" data-gb="Unlimited" data-price="220">
+      <div class="card-title">2 Months</div>
+      <div class="card-sub">Unlimited &nbsp;·&nbsp; Ksh 220</div>
+    </div>
+
+  </main>
+
+  <!-- ===== PAYMENT MODAL ===== -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <div class="modal-logo">💳</div>
+      <h2 class="modal-title">Buy <span id="mPlan"></span></h2>
+      <p class="modal-detail" id="mDetail"></p>
+
+      <label class="field-label">M-Pesa Phone Number</label>
+      <input
+        type="tel"
+        id="phoneInput"
+        class="field-input"
+        placeholder="e.g. 0712345678"
+        maxlength="12"
+      />
+
+      <button class="pay-btn" id="payBtn">
+        Pay Ksh <span id="mPrice"></span> via M-Pesa
+      </button>
+
+      <p class="modal-note" id="statusMsg"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
